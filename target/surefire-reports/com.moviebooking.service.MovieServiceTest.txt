@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.moviebooking.service.MovieServiceTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.212 s -- in com.moviebooking.service.MovieServiceTest

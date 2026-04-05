@@ -1,0 +1,178 @@
+{
+  "info": {
+    "name": "Movie Ticket Booking API",
+    "description": "Complete REST API collection for Movie Ticket Booking System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/register",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"9876543210\"\n}" }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json();\npm.collectionVariables.set('token', json.data.token);"]}}],
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/login",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movies",
+      "item": [
+        {
+          "name": "Add Movie (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/movies",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{token}}"}
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Inception\",\n  \"description\": \"A thief who steals corporate secrets through dream-sharing technology\",\n  \"genre\": \"Sci-Fi\",\n  \"durationMinutes\": 148,\n  \"language\": \"English\",\n  \"rating\": \"PG-13\",\n  \"status\": \"NOW_SHOWING\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Movies",
+          "request": { "method": "GET", "url": "{{baseUrl}}/movies" }
+        },
+        {
+          "name": "Get Movie by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/movies/1" }
+        },
+        {
+          "name": "Get Movies by Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/movies?status=NOW_SHOWING" }
+        },
+        {
+          "name": "Search Movies by Title",
+          "request": { "method": "GET", "url": "{{baseUrl}}/movies?title=inception" }
+        }
+      ]
+    },
+    {
+      "name": "Theatres",
+      "item": [
+        {
+          "name": "Add Theatre (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/theatres",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{token}}"}
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"PVR Cinemas\",\n  \"location\": \"Phoenix Mall, Lower Parel\",\n  \"city\": \"Mumbai\",\n  \"totalSeats\": 100\n}" }
+          }
+        },
+        {
+          "name": "Get All Theatres",
+          "request": { "method": "GET", "url": "{{baseUrl}}/theatres" }
+        },
+        {
+          "name": "Get Theatres by City",
+          "request": { "method": "GET", "url": "{{baseUrl}}/theatres?city=Mumbai" }
+        }
+      ]
+    },
+    {
+      "name": "Shows",
+      "item": [
+        {
+          "name": "Create Show (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/shows",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{token}}"}
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"movieId\": 1,\n  \"theatreId\": 1,\n  \"showTime\": \"2025-12-25T18:30:00\",\n  \"ticketPrice\": 250.00\n}" }
+          }
+        },
+        {
+          "name": "Get Shows by Movie",
+          "request": { "method": "GET", "url": "{{baseUrl}}/shows?movieId=1" }
+        },
+        {
+          "name": "Get Show by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/shows/1" }
+        },
+        {
+          "name": "Get Seats for Show",
+          "request": { "method": "GET", "url": "{{baseUrl}}/shows/1/seats" }
+        },
+        {
+          "name": "Get Upcoming Shows",
+          "request": { "method": "GET", "url": "{{baseUrl}}/shows/upcoming?movieId=1" }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Book Seats",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/bookings",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{token}}"}
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"showId\": 1,\n  \"seatIds\": [1, 2, 3]\n}" }
+          }
+        },
+        {
+          "name": "Process Payment",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/bookings/payment",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{token}}"}
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"bookingReference\": \"BK202412251830ABC123\",\n  \"paymentMethod\": \"CREDIT_CARD\"\n}" }
+          }
+        },
+        {
+          "name": "Get My Bookings",
+          "request": {
+            "method": "GET", "url": "{{baseUrl}}/bookings/me",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Get User Bookings by ID",
+          "request": {
+            "method": "GET", "url": "{{baseUrl}}/bookings/user/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Get Booking by Reference",
+          "request": {
+            "method": "GET", "url": "{{baseUrl}}/bookings/BK202412251830ABC123",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "DELETE", "url": "{{baseUrl}}/bookings/BK202412251830ABC123/cancel",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    }
+  ]
+}
